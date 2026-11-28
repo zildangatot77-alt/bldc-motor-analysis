@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "title": "Paket simulasi BLDC untuk dashboard",
+  "source": "DEMO DATA — NOT MEASURED",
+  "is_simulated": true,
+  "seed": 42,
+  "generator": "adapters.sample_pack using adapters.simulator.MotorSimulator",
+  "model": "Respons empiris orde satu; derau deterministik; bukan model tervalidasi perangkat keras.",
+  "sampling_interval_s": 0.1,
+  "hold_duration_s": 7.0,
+  "samples_per_hold": 70,
+  "samples_per_complete_session": 700,
+  "calibration_session": "SIM-01",
+  "validation_session": "SIM-02",
+  "profiles_pct": {
+    "SIM-01": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      75,
+      60,
+      40
+    ],
+    "SIM-02": [
+      15,
+      25,
+      35,
+      45,
+      55,
+      65,
+      75,
+      60,
+      40,
+      20
+    ]
+  },
+  "clock": "time_s mulai dari 0,1 s dan naik per sesi/motor; sesi independen tidak disambung. timestamp_utc tanggal 1–2 Januari 2030 sepenuhnya sintetis.",
+  "comparison": "Motor 1 dan 2 memakai parameter model empiris sama; seed derau independen. Bukan bukti perbedaan kinerja motor fisik.",
+  "split_sources": {
+    "common_clock": true,
+    "maximum_jitter_s": 0.03,
+    "recommended_tolerance_s": 0.1
+  },
+  "quality_faults": [
+    "30 sampel dihapus sehingga gap 3,1 s",
+    "1 timestamp duplikat",
+    "1 timestamp tidak numerik",
+    "urutan dua sampel ditukar",
+    "7 RPM kosong",
+    "7 pasangan V/I/daya kosong",
+    "2 valid_flag=False",
+    "RPM/tegangan/arus negatif dan throttle >100%"
+  ],
+  "files": [
+    {
+      "filename": "01_simulasi_lengkap.csv",
+      "description": "Satu motor, SIM-01 untuk kalibrasi dan SIM-02 untuk validasi terpisah; RPM, tegangan, arus, daya, dan energi tersedia.",
+      "row_count": 1400,
+      "columns": [
+        "time_s",
+        "throttle_command_pct",
+        "rpm",
+        "voltage_v",
+        "current_a",
+        "power_w",
+        "motor_id",
+        "session_id",
+        "test_type",
+        "source",
+        "is_simulated",
+        "valid_flag",
+        "voltage_source",
+        "current_source",
+        "energy_j",
+        "energy_wh",
+        "test_id",
+        "timestamp_utc",
+        "timestamp_basis"
+      ],
+      "sessions": [
+        "SIM-01",
+        "SIM-02"
+      ],
+      "motors": [
+        "1"
+      ],
+      "units": {
+        "time_s": "s; clock relatif bersama di dalam sesi, mulai ulang setiap sesi",
+        "throttle_command_pct": "% perintah simulasi; bukan duty cycle ESC terukur",
+        "rpm": "rev/min",
+        "voltage_v": "V",
+        "current_a": "A input ESC sintetis per motor",
+        "power_w": "W",
+        "energy_j": "J kumulatif per sesi/motor",
+        "energy_wh": "Wh kumulatif per sesi/motor",
+        "timestamp_utc": "ISO 8601 UTC sintetis, bukan waktu pengukuran nyata"
+      },
+      "sha256": "ce6fa086ec0364046226cc30e1ee83d6e3b664e86fadae24f4e9a06424c8ec47"
+    },
+    {
+      "filename": "02_perbandingan_dua_motor.csv",
+      "description": "Dua motor sintetis dengan profil sama dan derau independen pada dua sesi untuk mencoba filter dan perbandingan.",
+      "row_count": 2800,
+      "columns": [
+        "time_s",
+        "throttle_command_pct",
+        "rpm",
+        "voltage_v",
+        "current_a",
+        "power_w",
+        "motor_id",
+        "session_id",
+        "test_type",
+        "source",
+        "is_simulated",
+        "valid_flag",
+        "voltage_source",
+        "current_source",
+        "energy_j",
+        "energy_wh",
+        "test_id",
+        "timestamp_utc",
+        "timestamp_basis"
+      ],
+      "sessions": [
+        "SIM-01",
+        "SIM-02"
+      ],
+      "motors": [
+        "1",
+        "2"
+      ],
+      "units": {
+        "time_s": "s; clock relatif bersama di dalam sesi, mulai ulang setiap sesi",
+        "throttle_command_pct": "% perintah simulasi; bukan duty cycle ESC terukur",
+        "rpm": "rev/min",
+        "voltage_v": "V",
+        "current_a": "A input ESC sintetis per motor",
+        "power_w": "W",
+        "energy_j": "J kumulatif per sesi/motor",
+        "energy_wh": "Wh kumulatif per sesi/motor",
+        "timestamp_utc": "ISO 8601 UTC sintetis, bukan waktu pengukuran nyata"
+      },
+      "sha256": "9cde0b5cf893e9937e9d838469e9b7129936d01cf345143e3d5c2081d750cc0d"
+    },
+    {
+      "filename": "03_uji_kualitas_data.csv",
+      "description": "Data sengaja berisi duplikat, timestamp rusak/tidak urut, gap, sensor kosong, dan sampel invalid untuk memeriksa peringatan.",
+      "row_count": 672,
+      "columns": [
+        "time_s",
+        "throttle_command_pct",
+        "rpm",
+        "voltage_v",
+        "current_a",
+        "power_w",
+        "motor_id",
+        "session_id",
+        "test_type",
+        "source",
+        "is_simulated",
+        "valid_flag",
+        "voltage_source",
+        "current_source",
+        "test_id",
+        "timestamp_utc",
+        "timestamp_basis",
+        "quality_note"
+      ],
+      "sessions": [
+        "SIM-01"
+      ],
+      "motors": [
+        "1"
+      ],
+      "units": {
+        "time_s": "s; clock relatif bersama di dalam sesi, mulai ulang setiap sesi",
+        "throttle_command_pct": "% perintah simulasi; bukan duty cycle ESC terukur",
+        "rpm": "rev/min",
+        "voltage_v": "V",
+        "current_a": "A input ESC sintetis per motor",
+        "power_w": "W",
+        "timestamp_utc": "ISO 8601 UTC sintetis, bukan waktu pengukuran nyata"
+      },
+      "sha256": "3c9a5ff6b1b8e90346dd7da0db46ed127c5f3ab3dc6aac0c85f0b21f4615af21"
+    },
+    {
+      "filename": "04_daya_saja.csv",
+      "description": "Daya sintetis dalam watt pada dua sesi; dapat diintegrasikan, tetapi tidak menyediakan RPM atau throttle untuk regresi.",
+      "row_count": 1400,
+      "columns": [
+        "time_s",
+        "timestamp_utc",
+        "timestamp_basis",
+        "motor_id",
+        "session_id",
+        "test_id",
+        "test_type",
+        "source",
+        "is_simulated",
+        "valid_flag",
+        "power_w"
+      ],
+      "sessions": [
+        "SIM-01",
+        "SIM-02"
+      ],
+      "motors": [
+        "1"
+      ],
+      "units": {
+        "time_s": "s; clock relatif bersama di dalam sesi, mulai ulang setiap sesi",
+        "timestamp_utc": "ISO 8601 UTC sintetis, bukan waktu pengukuran nyata",
+        "power_w": "W"
+      },
+      "sha256": "a35a86f99eacbdcf8e6422231ac3ab01c9a19ad163f8199785628957037448a0"
+    },
+    {
+      "filename": "05_sumber_throttle_rpm.csv",
+      "description": "Sumber A untuk latihan sinkronisasi: clock bersama tanpa jitter tambahan; berisi throttle dan RPM.",
+      "row_count": 1400,
+      "columns": [
+        "time_s",
+        "timestamp_utc",
+        "timestamp_basis",
+        "motor_id",
+        "session_id",
+        "test_id",
+        "test_type",
+        "source",
+        "is_simulated",
+        "valid_flag",
+        "throttle_command_pct",
+        "rpm"
+      ],
+      "sessions": [
+        "SIM-01",
+        "SIM-02"
+      ],
+      "motors": [
+        "1"
+      ],
+      "units": {
+        "time_s": "s; clock relatif bersama di dalam sesi, mulai ulang setiap sesi",
+        "timestamp_utc": "ISO 8601 UTC sintetis, bukan waktu pengukuran nyata",
+        "throttle_command_pct": "% perintah simulasi; bukan duty cycle ESC terukur",
+        "rpm": "rev/min"
+      },
+      "sha256": "659129278f25e49d3597dfef5919b98176f98bdfab17d2dbf35e9e40810c7796"
+    },
+    {
+      "filename": "06_sumber_tegangan_arus.csv",
+      "description": "Sumber B untuk latihan sinkronisasi: clock bersama dengan jitter deterministik maksimal 0,03 s; berisi tegangan dan arus per motor.",
+      "row_count": 1400,
+      "columns": [
+        "time_s",
+        "timestamp_utc",
+        "timestamp_basis",
+        "motor_id",
+        "session_id",
+        "test_id",
+        "test_type",
+        "source",
+        "is_simulated",
+        "valid_flag",
+        "voltage_v",
+        "current_a",
+        "voltage_source",
+        "current_source"
+      ],
+      "sessions": [
+        "SIM-01",
+        "SIM-02"
+      ],
+      "motors": [
+        "1"
+      ],
+      "units": {
+        "time_s": "s; clock relatif bersama di dalam sesi, mulai ulang setiap sesi",
+        "timestamp_utc": "ISO 8601 UTC sintetis, bukan waktu pengukuran nyata",
+        "voltage_v": "V",
+        "current_a": "A input ESC sintetis per motor"
+      },
+      "sha256": "7952017e568ce501448a0d6aaf0c0c918246dc8811dfe3fae9dea0b61e1fc531"
+    },
+    {
+      "filename": "07_kalibrasi_SIM-01.csv",
+      "description": "Sesi kalibrasi saja; pasangan validasinya tersedia pada 08_validasi_SIM-02.csv.",
+      "row_count": 700,
+      "columns": [
+        "time_s",
+        "throttle_command_pct",
+        "rpm",
+        "voltage_v",
+        "current_a",
+        "power_w",
+        "motor_id",
+        "session_id",
+        "test_type",
+        "source",
+        "is_simulated",
+        "valid_flag",
+        "voltage_source",
+        "current_source",
+        "energy_j",
+        "energy_wh",
+        "test_id",
+        "timestamp_utc",
+        "timestamp_basis"
+      ],
+      "sessions": [
+        "SIM-01"
+      ],
+      "motors": [
+        "1"
+      ],
+      "units": {
+        "time_s": "s; clock relatif bersama di dalam sesi, mulai ulang setiap sesi",
+        "throttle_command_pct": "% perintah simulasi; bukan duty cycle ESC terukur",
+        "rpm": "rev/min",
+        "voltage_v": "V",
+        "current_a": "A input ESC sintetis per motor",
+        "power_w": "W",
+        "energy_j": "J kumulatif per sesi/motor",
+        "energy_wh": "Wh kumulatif per sesi/motor",
+        "timestamp_utc": "ISO 8601 UTC sintetis, bukan waktu pengukuran nyata"
+      },
+      "sha256": "3045337570d94ec1ad288218a6d2a2a1d8889d87d60bc993628579b50125b9a4"
+    },
+    {
+      "filename": "08_validasi_SIM-02.csv",
+      "description": "Sesi validasi terpisah; gunakan model dari SIM-01 tanpa melatih ulang pada sesi ini.",
+      "row_count": 700,
+      "columns": [
+        "time_s",
+        "throttle_command_pct",
+        "rpm",
+        "voltage_v",
+        "current_a",
+        "power_w",
+        "motor_id",
+        "session_id",
+        "test_type",
+        "source",
+        "is_simulated",
+        "valid_flag",
+        "voltage_source",
+        "current_source",
+        "energy_j",
+        "energy_wh",
+        "test_id",
+        "timestamp_utc",
+        "timestamp_basis"
+      ],
+      "sessions": [
+        "SIM-02"
+      ],
+      "motors": [
+        "1"
+      ],
+      "units": {
+        "time_s": "s; clock relatif bersama di dalam sesi, mulai ulang setiap sesi",
+        "throttle_command_pct": "% perintah simulasi; bukan duty cycle ESC terukur",
+        "rpm": "rev/min",
+        "voltage_v": "V",
+        "current_a": "A input ESC sintetis per motor",
+        "power_w": "W",
+        "energy_j": "J kumulatif per sesi/motor",
+        "energy_wh": "Wh kumulatif per sesi/motor",
+        "timestamp_utc": "ISO 8601 UTC sintetis, bukan waktu pengukuran nyata"
+      },
+      "sha256": "52c0950354333395a6545444075194efdb4cb32795484d631302803ffcd4cf70"
+    }
+  ]
+}

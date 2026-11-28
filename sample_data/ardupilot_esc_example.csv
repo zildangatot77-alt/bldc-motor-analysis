@@ -1,0 +1,5 @@
+TimeUS,Instance,RPM,Volt,Curr,is_simulated,source,test_type
+0,0,500,16.8,0.8,True,DEMO DATA - NOT MEASURED,simulation
+1000000,0,1500,16.7,1.3,True,DEMO DATA - NOT MEASURED,simulation
+2000000,0,2500,16.6,2.2,True,DEMO DATA - NOT MEASURED,simulation
+3000000,0,3500,16.5,3.5,True,DEMO DATA - NOT MEASURED,simulation

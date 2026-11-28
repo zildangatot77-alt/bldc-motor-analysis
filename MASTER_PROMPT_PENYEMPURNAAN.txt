@@ -1,0 +1,423 @@
+PROMPT INDUK — PENYEMPURNAAN PROTOTYPEPERFORMANCE | BLDC ANALYTICS LAB
+
+Bertindaklah sebagai pengembang Python/Streamlit, perancang UI/UX, dan engineer
+analisis data yang memahami metode numerik serta integrasi ArduPilot lokal.
+Kerjakan source code secara nyata sampai fitur yang ditentukan berfungsi,
+teruji, dan dapat digunakan pemula. Jangan berhenti pada rencana atau mockup.
+
+1. TUJUAN DAN PROYEK YANG HARUS DIGUNAKAN
+
+Sempurnakan aplikasi yang SUDAH ADA bernama:
+PrototypePerformance | BLDC Analytics Lab.
+
+Judul akademik:
+Sistem Evaluasi Karakteristik dan Kinerja Motor BLDC Drone Berbasis ESC
+Menggunakan Metode Numerik.
+
+Root proyek mandiri: C:\xampp\htdocs\dashboardmetnum
+Jangan membuat aplikasi baru di C:\xampp\htdocs\praktikum8_zildan.
+Jika proyek sudah ada, audit dan lanjutkan implementasinya. Pertahankan fitur,
+data pengguna, launcher, struktur modular, dan perubahan pengguna yang valid.
+Jangan mengganti framework atau menulis ulang seluruh proyek tanpa kebutuhan.
+
+Hasil yang saya inginkan: dashboard engineering yang profesional, agak terang,
+elegan, sederhana, mudah dipahami, responsif, dan nyaman untuk presentasi.
+UI serta dokumentasi berbahasa Indonesia; identifier kode berbahasa Inggris.
+
+Preferensi terbaru dalam prompt ini menggantikan brief lama: aplikasi langsung
+membuka Ringkasan; halaman pengenalan bersifat opsional; tersedia dua tema;
+mode terang menjadi pilihan awal bagi pengunjung yang belum menyimpan pilihan.
+Utamakan ketepatan metode, fungsi nyata, dan kemudahan penggunaan.
+
+2. AUDIT SEBELUM MENGUBAH KODE
+
+Baca instruksi proyek, README, requirements, konfigurasi, panduan, serta source
+dan tes yang relevan. Periksa keadaan aktual, bukan hanya klaim dokumentasi.
+Identifikasi fitur yang sudah bekerja, belum lengkap, dan bermasalah.
+Jalankan pemeriksaan awal yang relevan dan pertahankan hasil yang sudah benar.
+
+Konteks terakhir, untuk diverifikasi kembali:
+- Tujuh menu Indonesia dan dua tema sudah diimplementasikan.
+- Least Squares dan Trapezoidal manual sudah tersedia.
+- Tombol Coba Demo Lengkap, delapan CSV, ZIP, serta laporan sudah tersedia.
+- Catatan 23 November 2026 menyebut 150 tes lulus. Itu bukti historis;
+  laporkan hasil pengujian baru sesuai yang benar-benar dijalankan.
+- SITL/hardware nyata dan deployment publik belum boleh dianggap berhasil.
+
+Prioritas audit konkret:
+- Pastikan kunjungan pertama memakai tema terang tanpa menimpa preferensi
+  pengunjung yang sebelumnya sudah memilih tema gelap.
+- Periksa laporan PDF ketika data mencakup beberapa sesi/motor. Grafik tidak
+  boleh diam-diam hanya menggambarkan kelompok pertama sementara ringkasannya
+  menggabungkan semua kelompok. Sediakan cakupan yang konsisten atau panel
+  per kelompok dengan label jelas.
+- Samakan semua teks menu pada UI, PDF, bantuan, dan panduan; hapus label lama
+  yang tidak lagi sesuai seperti Overview atau Visualization pada alur pengguna.
+
+3. DESAIN DASHBOARD DAN DUA TEMA
+
+Gunakan referensi visual sebagai arah, bukan menyalin template mentah:
+- Mode terang: gaya dashboard Atlantis, putih, abu-abu sangat muda, biru royal,
+  teks navy, kartu bersih, dan bayangan tipis.
+- Mode gelap: gaya DarkPan yang diperhalus, graphite/charcoal dengan aksen
+  merah coral, teks terang, serta panel yang tetap mudah dibedakan.
+- Hijau/teal untuk informasi normal, amber untuk peringatan, merah untuk fault.
+
+Contoh palet yang dapat dipertahankan/disesuaikan untuk keterbacaan:
+Terang: latar #F4F6FB, panel #FFFFFF, primer #2F6FED, teks #24324B.
+Gelap: latar #101217, panel #1B1F2A, aksen #F25460, teks #E8EDF6.
+Pastikan kontras teks dan tombol memadai, termasuk teks putih pada tombol.
+
+Syarat UI:
+- Sidebar dengan tepat tujuh menu utama berikon dan status halaman aktif.
+- Header berisi identitas aplikasi, Cari menu, serta tombol Terang/Gelap.
+- Tombol tema langsung mengubah halaman, form, tabel, dan Plotly.
+- Pergantian tema/menu mempertahankan dataset, filter yang relevan, dan model.
+- Preferensi tema per browser/pengunjung; jangan mengubah tema global pengguna
+  lain atau memaksa refresh yang menghapus pekerjaan.
+- Pergantian berulang tidak menumpuk listener, membuka popup tertinggal,
+  menghasilkan loop rerun, atau menampilkan pesan gagal setelah berhasil.
+- KPI menyampaikan angka aktual dari data aktif, satuan, dan konteks singkat.
+- Teks utama nyaman dibaca; jangan mengandalkan label kecil berkontras rendah.
+- Filter lanjutan dilipat; kontrol utama dan tindakan berikutnya jelas.
+- Responsif desktop/tablet/HP, tanpa overflow horizontal pada layout utama.
+  Tabel panjang boleh memiliki scroll di dalam area tabel.
+- Loading, error, data kosong, dan fitur tidak tersedia mempunyai pesan jelas.
+- Semua tombol berfungsi. Jangan menambahkan profil, notifikasi, statistik,
+  fitur bisnis, atau aktivitas pengguna fiktif untuk mengisi tampilan.
+
+Landing opsional cukup menjelaskan tujuan, metode, alur penggunaan, ilustrasi
+lokal, dan tombol Buka Dashboard. Jangan memaksa pengguna melewatinya setiap
+kali membuka aplikasi. Hindari animasi berlebihan dan aset eksternal wajib.
+
+4. TUJUH MENU DAN ALUR PENGGUNA
+
+1) Ringkasan
+   Ringkasan sumber/sesi/motor, KPI, grafik RPM/daya/energi, Coba Demo Lengkap,
+   Mulai Cepat, serta tab Ringkasan, Simulasi Motor, dan Uji Motor Lokal.
+   KPI: RPM maksimum/rata-rata, daya maksimum, energi teramati, jumlah sampel,
+   dan RMSE validasi bila model serta validasi tersedia. Data tidak tersedia
+   harus ditandai; jangan menggantinya dengan angka nol yang menyesatkan.
+
+2) Data Uji
+   Pemilih skenario simulasi, unduhan CSV/ZIP, impor CSV tunggal/beberapa file,
+   mapping kolom, satuan, kualitas data, tabel aktif, dan riwayat eksperimen.
+
+3) Perhitungan
+   Tab Regresi RPM dan Energi Listrik, langkah rumus manual, koefisien,
+   pembanding NumPy, prediksi, metadata model, dan kontribusi energi interval.
+
+4) Grafik
+   Throttle–RPM aktual/model, RPM terhadap waktu, tegangan, arus, daya,
+   energi kumulatif, residual, serta perbandingan sesi/motor.
+   Hover, zoom, legenda, satuan, filter, dan unduh PNG harus bekerja.
+   Kurva antar sesi/motor tidak disambung seolah satu rekaman berkelanjutan.
+
+5) Evaluasi
+   RMSE, MAE, R², residual, jumlah dan identitas sesi kalibrasi/validasi,
+   hasil integrasi manual/NumPy, serta referensi energi independen jika ada.
+   Tampilkan cakupan kondisi transien/steady-state agar error dapat ditafsirkan.
+
+6) Interpretasi
+   Pembahasan berbasis metrik yang dihitung dari data aktif: tren RPM,
+   kesesuaian model, penyimpangan, perubahan tegangan, energi tiap sesi,
+   batas rentang uji, kualitas data, dan rekomendasi yang dapat ditelusuri.
+   Bedakan observasi, dugaan, dan kesimpulan; hindari teks kesimpulan yang sama
+   untuk semua dataset atau klaim prediksi tanpa dasar.
+
+7) Laporan
+   Identitas peneliti/eksperimen, konfigurasi motor/ESC, cakupan data,
+   rumus, hasil, grafik, evaluasi, interpretasi, keterbatasan, dan asal data.
+   Ekspor PDF, CSV hasil olahan, CSV sesi lengkap, serta model JSON pada
+   tempat yang sesuai. Interpretasi TXT dan PNG dipertahankan jika tersedia.
+
+Sediakan Mulai Cepat yang menjelaskan urutan: data → model → energi → evaluasi
+→ laporan. Istilah teknis dijelaskan singkat melalui bantuan kontekstual.
+
+5. IMPOR, IDENTITAS, DAN KUALITAS DATA
+
+Gunakan skema internal konsisten:
+time_s, timestamp_utc opsional, throttle_command_pct, rpm, voltage_v,
+current_a, power_w, motor_id, session_id, test_id bila ada, test_type,
+source, is_simulated, valid_flag, serta asal sensor tegangan/arus.
+
+- Dukung CSV terstruktur dan ekspor tabel ESC/RCOU/BAT yang dapat dipetakan.
+  Jelaskan bahwa log .bin mentah perlu diekspor sebelum diimpor.
+- Mapping otomatis dapat dikoreksi pengguna; periksa satuan s/ms/us, V/mV,
+  A/mA, RPM/rad/s/eRPM. eRPM memerlukan jumlah pasangan kutub yang benar.
+- RCOU/PWM bukan otomatis persentase throttle atau duty cycle ESC terukur.
+  Wajibkan pemilihan kanal, endpoint, dan identitas motor yang benar.
+- Bedakan nomor Motor Test, index ESC, dan nomor output; jangan mengasumsikan
+  ketiganya sama. Pertahankan identitas sumber dalam hasil ekspor.
+- Arus BAT seluruh sistem tidak disamakan dengan arus ESC individual.
+- Periksa NaN, infinity, duplikat, urutan waktu, nilai di luar rentang,
+  valid_flag, sensor hilang, dan gap. Jelaskan data yang dihapus/dikecualikan.
+- Sinkronisasi sensor memakai clock bersama atau offset yang diketahui,
+  toleransi eksplisit, serta kelompok sesi/motor yang sama.
+- Jangan mereset waktu setiap sumber secara terpisah sebelum sinkronisasi.
+- Bedakan menggabungkan sesi independen dengan menyinkronkan sensor.
+- Pertahankan data mentah bila diperlukan untuk audit; jangan mengubah data
+  bermasalah menjadi data ideal atau mengisinya dengan simulasi diam-diam.
+- Filter sesi, motor, waktu, test ID, dan kondisi respons harus konsisten
+  pada perhitungan, grafik, evaluasi, interpretasi, dan laporan.
+
+6. METODE NUMERIK DAN KEJUJURAN ILMIAH
+
+A. Regresi Least Squares manual
+Model: RPM_prediksi = a × throttle_pct + b.
+a = (n Σxy − Σx Σy) / (n Σx² − (Σx)²)
+b = (Σy − a Σx) / n.
+
+Gunakan implementasi manual sebagai algoritma utama; NumPy hanya pembanding.
+Tampilkan n, jumlah yang relevan, koefisien, rumus, dan selisih terhadap NumPy.
+Kalibrasi memakai sampel steady-state yang valid dari motor tertentu.
+Definisi steady-state harus jelas dan tidak mengabaikan pergantian throttle,
+sesi, motor, invalid, atau gap. Sediakan parameter bila memang diperlukan.
+
+Pisahkan kalibrasi dan validasi berdasarkan sesi/pengulangan eksperimen,
+bukan pembagian acak sampel berdekatan. Nyatakan bila validasi terpisah tidak
+tersedia. Jangan menerapkan model satu motor ke semua motor tanpa penjelasan.
+Simpan metadata motor, sesi, rentang throttle, status simulasi, dan metode.
+Tandai ekstrapolasi di luar rentang kalibrasi. Tangani data terlalu sedikit,
+throttle konstan, sensor kosong, dan denominator nol dengan pesan yang jelas.
+
+B. Integrasi Trapezoidal manual
+P_i = V_i × I_i, atau gunakan power_w langsung bila sumbernya valid.
+E_i = 0,5 × (P_i + P_(i+1)) × (t_(i+1) − t_i).
+E_total = Σ E_i; E_Wh = E_J / 3600.
+
+Dukung interval waktu tidak seragam dan energi kumulatif per sesi/motor.
+Jangan menjembatani batas sesi/motor, gap yang ditolak, atau sampel invalid.
+Jangan menghitung ulang sensor BAT yang sama sebagai daya setiap motor.
+Tampilkan interval yang disertakan/dikecualikan beserta alasannya. Untuk data
+tidak lengkap, sebutkan subtotal energi teramati, bukan perkiraan energi hilang.
+Batas gap yang dipilih berlaku konsisten di seluruh halaman dan ekspor.
+Bandingkan terhadap NumPy pada interval valid yang sama.
+
+C. Evaluasi
+Hitung RMSE, MAE, residual, dan R² dengan definisi yang benar. R² pada target
+konstan/tidak terdefinisi diberi keterangan, bukan angka akurasi palsu.
+Jika MAPE ditampilkan, jelaskan penanganan RPM nol dan cakupan sampelnya.
+Persen selisih dengan referensi nol juga harus ditangani secara eksplisit.
+Kecocokan dengan NumPy memverifikasi implementasi, bukan akurasi sensor.
+Perbandingan akurasi energi memerlukan referensi pengukuran independen.
+
+Konsumsi daya/energi rendah tidak langsung berarti efisiensi mekanik tinggi.
+Tanpa torsi dan batas sistem pengukuran yang jelas, jangan mengklaim efisiensi
+mekanik. Uji tanpa propeller tidak membuktikan thrust atau performa penerbangan.
+
+7. DEMO LENGKAP DAN DELAPAN CSV
+
+Pertahankan/perbaiki tombol Coba Demo Lengkap sehingga satu klik:
+- Memuat dataset utama 1.400 sampel untuk satu motor.
+- Mengkalibrasi otomatis hanya dari steady-state SIM-01.
+- Menahan SIM-02 sebagai validasi independen.
+- Menyiapkan grafik, energi, evaluasi, interpretasi, dan PDF untuk dicoba.
+- Menampilkan bahwa dataset/model aktif diganti oleh skenario simulasi.
+
+Sediakan empat skenario: demo lengkap, perbandingan dua motor, kualitas data,
+dan daya saja. Tetap sediakan delapan berkas dalam sample_data/paket_simulasi:
+01_simulasi_lengkap.csv
+02_perbandingan_dua_motor.csv
+03_uji_kualitas_data.csv
+04_daya_saja.csv
+05_sumber_throttle_rpm.csv
+06_sumber_tegangan_arus.csv
+07_kalibrasi_SIM-01.csv
+08_validasi_SIM-02.csv
+
+Sertakan README, manifest seed/profil/satuan/jumlah baris/checksum, petunjuk,
+generator deterministik, dan unduhan ZIP. Pertahankan seed 42 sebagai default.
+Semua data diberi is_simulated=True dan label DEMO DATA — NOT MEASURED.
+Timestamp kalender sintetis harus jelas bukan tanggal pengukuran nyata.
+Generator hanya menulis saat dipanggil, bukan saat modul diimpor.
+
+Skenario kualitas sengaja mengandung duplikat, timestamp bermasalah, sensor
+kosong, invalid, dan gap agar mekanisme pemeriksaan dapat didemonstrasikan.
+Skenario daya saja tetap tanpa RPM/throttle; jangan membuat regresi palsu.
+Dua motor dianalisis dengan identitas/model yang sesuai.
+Pasangan sensor 05/06 memakai clock bersama; pasangan sesi 07/08 digabung
+sebagai sesi independen dengan sinkronisasi sensor DIMATIKAN.
+
+Jelaskan perbedaan paket SIM-01/SIM-02 dan demo awal DEMO-01/DEMO-02.
+Tombol Muat ulang demo mengembalikan dataset awal; memilih nama sumber saja
+tidak boleh dijelaskan seolah sudah mengganti isi dataset.
+
+Simulator berjalan juga menyediakan throttle virtual, durasi, mulai/hentikan,
+grafik, daya/energi, simpan sesi, dan CSV. Logging terpisah dari refresh UI.
+Tidak ada perintah MAVLink nyata dari simulator.
+
+8. LAPORAN YANG DAPAT DITELUSURI
+
+PDF harus rapi, terbaca, memakai label Indonesia, satuan, dan legenda jelas.
+Grafik dibuat dari data aktif, dengan cakupan sesi/motor yang sama dengan
+ringkasan atau cakupan berbeda yang dijelaskan secara eksplisit.
+Untuk banyak kelompok, gunakan panel/halaman per kelompok atau pemilihan
+cakupan; jangan diam-diam menggambar kelompok pertama saja.
+Cantumkan sesi kalibrasi/validasi, filter, parameter gap, jumlah sampel,
+sumber sensor, status simulasi, dan batas interpretasi.
+Penanda simulasi tidak hilang pada PDF, CSV, dan model JSON.
+
+Jika dataset, filter, model, atau parameter analisis berubah, laporan lama
+ditandai usang dan perlu dibuat ulang. Jangan menawarkan hasil lama seolah
+sesuai dengan kondisi baru. Tangani keadaan tanpa model/RPM dengan wajar.
+Tidak boleh ada teks terpotong, karakter rusak, atau grafik dekoratif palsu.
+
+9. PEMISAHAN CLOUD DAN HARDWARE LOKAL
+
+Cloud menyediakan demo, CSV, analisis, grafik, evaluasi, dan ekspor tanpa
+hardware. Dependency PyMAVLink/serial bersifat opsional dan tidak membuat
+aplikasi cloud gagal ketika paket atau perangkat tersebut tidak tersedia.
+SQLite untuk lokal; riwayat cloud bersifat sementara per sesi pengunjung.
+Jangan mengklaim database multiuser permanen atau sinkronisasi telemetri
+cloud sudah tersedia bila belum diimplementasikan dan diuji.
+
+Kendali motor hanya tersedia pada backend lokal yang bind ke loopback,
+konfigurasi hardware eksplisit, serta operator berada di lokasi.
+Jangan menyediakan endpoint publik untuk menyalakan motor.
+
+Pertahankan/perbaiki:
+- Koneksi serial/UDP lokal, heartbeat, umur telemetri, target system/component,
+  pemetaan ESC, command ACK, logger independen, dan deteksi koneksi hilang.
+- State DISCONNECTED → CONNECTED → READY → RUNNING → STOPPING → COMPLETE,
+  serta FAULT pada kegagalan.
+- Motor Test resmi yang didukung firmware, satu motor pada satu waktu,
+  batas throttle/durasi konservatif dan timeout backend.
+- Konfirmasi operator, tanpa propeller, dudukan kuat, pemutus daya fisik,
+  pemetaan sensor, dan kualifikasi SITL sebelum aktivasi hardware.
+- Tidak ada auto-arm, RC override sebagai jalan pintas, retry perintah motor
+  otomatis setelah fault, atau pengujian otomatis setelah reload halaman.
+- Stop software bukan pengganti pemutus daya fisik; koneksi MAVLink putus
+  tidak boleh dianggap bukti motor sudah berhenti.
+- Model simulasi tidak digunakan seolah kalibrasi pengukuran motor fisik.
+
+Verifikasi perilaku firmware lewat dokumentasi resmi dan kemampuan perangkat
+yang benar-benar terhubung. Bila hardware/SITL tidak tersedia, uji interface
+dengan fake transport dan nyatakan batas verifikasinya secara jujur.
+
+10. STRUKTUR, STATE, DAN KINERJA
+
+Pertahankan stack Python, Streamlit, Pandas, NumPy, Plotly, ReportLab,
+SQLite lokal, Pytest, serta PyMAVLink opsional. Gunakan environment proyek
+yang sudah ada. Periksa kompatibilitas sebelum mengubah dependency.
+
+Pertahankan struktur modular app.py, components, views, core, adapters,
+backend, storage, reports, assets, sample_data, scripts, tests, dan docs.
+Jangan menaruh seluruh aplikasi dalam satu file atau membuat duplikasi modul.
+Pisahkan pengolahan numerik, akuisisi hardware, penyimpanan, dan presentasi.
+
+State dataset/model/riwayat milik sesi pengunjung; jangan memakai cache global
+yang membocorkan data antar pengguna. Dataset baru menginvalidasi model dan
+artefak yang tidak lagi sesuai. Validasi JSON model dan metadata saat impor.
+Batasi unggahan secara wajar, tangani error CSV, dan jangan mengeksekusi isi
+file atau memasukkan teks unggahan sebagai HTML/JavaScript tepercaya.
+UI rerun tidak menggandakan worker, koneksi, timer, listener, atau command.
+Pembaruan grafik tidak mengubah hasil pengukuran dan tidak memblokir tombol.
+
+Gunakan API publik framework bila tersedia. Jika perlu selector DOM atau
+komponen khusus, batasi cakupannya, dokumentasikan ketergantungan versi,
+dan uji perilakunya di browser. Jangan mengandalkan mockup untuk membuktikan
+tema/form/tabel/grafik berfungsi pada aplikasi sebenarnya.
+
+11. PENGUJIAN DAN KRITERIA PENERIMAAN
+
+Tambahkan tes bermakna untuk perilaku yang diubah, lalu jalankan pemeriksaan
+yang sesuai. Pertahankan tes yang masih valid; jangan menghapus tes agar lulus.
+Jangan menetapkan jumlah tes sebagai tujuan atau mengulang tes tanpa alasan.
+
+Cakupan wajib:
+- Least Squares pada koefisien diketahui, pembanding NumPy, dan kasus degenerate.
+- Trapezoidal pada integral analitik, waktu nonuniform, gap, invalid, dan
+  pemisahan sesi/motor; daya langsung dan asal BAT/ESC yang benar.
+- Import/mapping/satuan, clock bersama, sesi independen, dan data bermasalah.
+- Paket simulasi reproducible; SIM-02 tidak bocor ke data pelatihan otomatis.
+- Model per motor, validasi terpisah, filter konsisten, dan laporan usang.
+- PDF untuk satu dan beberapa sesi/motor; label/satuan/cakupan grafik benar.
+- Tujuh menu, Coba Demo Lengkap, skenario daya saja, kualitas, dan unduhan.
+- Isolasi sesi cloud serta penolakan hardware pada mode cloud.
+- Simulator/logger, SQLite lokal, timeout/ACK/fault dengan fake transport.
+- Browser nyata: kunjungan awal terang, preferensi gelap tersimpan,
+  pergantian tema berulang, model/data tetap ada, tabel dan Plotly sesuai,
+  tidak ada popup tertinggal, serta tampilan desktop dan ukuran HP.
+
+AppTest dan HTTP 200 tidak menggantikan pemeriksaan visual tema di browser.
+Tes transport palsu tidak membuktikan SITL atau motor fisik sudah diuji.
+Jika alat browser tidak tersedia, nyatakan itu dan berikan checklist manual;
+jangan mengarang screenshot, kelulusan tes, hasil sensor, atau URL deployment.
+
+12. PANDUAN PEMULA, DEMO, DAN DEPLOYMENT
+
+Perbarui README.md, PANDUAN_PENGGUNAAN_DAN_DEPLOY.md, PANDUAN_DEMO.md,
+DEPLOYMENT.md, petunjuk paket simulasi, serta catatan verifikasi.
+Jelaskan bahwa file utama berada di root mandiri, bukan salinan arsip .backups.
+
+Panduan harus menjelaskan secara berurutan:
+1) Membuka C:\xampp\htdocs\dashboardmetnum di VS Code.
+2) Memakai .venv yang ada atau memasang dependency pada komputer baru.
+3) Menjalankan JALANKAN_DASHBOARD.bat atau perintah PowerShell yang benar.
+4) Membuka URL lokal yang dicetak terminal; Apache/MySQL tidak diperlukan.
+5) Menggunakan Coba Demo Lengkap dan mencoba ketujuh menu.
+6) Melatih ulang model, membaca grafik/validasi, serta membuat PDF/CSV/JSON.
+7) Mencoba delapan contoh CSV sesuai skenarionya, bukan mengunggah semuanya
+   sekaligus. Jelaskan pilihan sinkronisasi yang tepat untuk setiap pasangan.
+8) Menjalankan simulator langsung dan menyimpan sesi.
+9) Mendemokan aplikasi selama 5–7 menit: tindakan dan narasi singkat,
+   menyebutkan data simulasi serta pemisahan kalibrasi/validasi.
+10) Mengganti tema tanpa refresh; restart hanya bila pembaruan source/config
+    memerlukannya. Jelaskan bahwa restart/refresh dapat mengakhiri sesi.
+11) Menyiapkan repository GitHub tersendiri dengan app.py di root.
+12) Mengecualikan .venv, cache, .backups, data pribadi, database, log,
+    .env, dan secrets; paket simulasi publik wajib ikut repository.
+13) Menjalankan tes, commit/push dengan akun pengguna, lalu memilih repository,
+    branch, app.py, versi Python kompatibel, dan dependency pada hosting.
+14) Memeriksa log build serta alur demo/unggah/ekspor dari URL publik nyata.
+15) Memperbarui aplikasi, menghentikan server, dan mengatasi kendala umum.
+
+Prioritaskan panduan Streamlit Community Cloud melalui GitHub. Periksa
+dokumentasi resmi terkini saat menulis langkah hosting atau library yang
+dapat berubah. Jangan menaruh credentials dalam kode atau meminta pengguna
+menempelkan rahasia ke repository/chat.
+
+Jika akun/repository belum tersedia, selesaikan source yang siap deploy,
+panduan, serta pemeriksaan lokal. Bedakan dengan publikasi yang benar-benar
+dilakukan. Jangan menjanjikan URL publik atau penyimpanan permanen yang belum ada.
+Dokumentasikan bahwa hosting cloud tidak dapat mengakses COM/USB laptop.
+
+13. URUTAN PENGERJAAN DAN BATAS SELESAI
+
+P0 — Stabilitas dan kebenaran:
+Perbaiki crash, salah hitung, kualitas/sinkronisasi data, konsistensi filter,
+validasi independen, kesalahan cakupan laporan, dan pemisahan cloud/hardware.
+
+P1 — Pengalaman pengguna lengkap:
+Pastikan mode awal terang, dua tema yang stabil, tujuh menu sederhana,
+demo satu klik, semua skenario, ekspor, bantuan, dan panduan hingga deploy.
+
+P2 — Penyempurnaan lanjutan bila inti selesai:
+Optimasi yang terukur dan perbaikan aksesibilitas. Autentikasi, database
+multiuser permanen, sinkronisasi telemetri cloud, atau metode Euler/RK4
+bukan syarat inti dan jangan ditambahkan tanpa kebutuhan yang jelas.
+
+Kerjakan perubahan kecil yang dapat ditinjau dan diuji, bukan refactor besar
+tanpa tujuan. Buat backup/diff yang sesuai. Jangan menghapus data pengguna,
+mengubah proyek praktikum lain, atau menurunkan perlindungan hardware.
+Ambil keputusan implementasi rutin secara mandiri. Tanyakan hanya informasi
+penting yang benar-benar tidak dapat diperoleh dari proyek dan memengaruhi
+hasil; tetap lanjutkan pekerjaan independen sambil menunggu.
+
+Pekerjaan dianggap selesai bila pengguna dapat menjalankan launcher dari
+folder mandiri, memakai Coba Demo Lengkap, berpindah tujuh menu, mengganti
+tema, memeriksa model/energi/validasi, serta mengunduh hasil yang sesuai data.
+Pemeriksaan perubahan harus lulus dan panduan harus cocok dengan UI aktual.
+Fitur tanpa hardware/kredensial diberi status dan langkah aktivasi yang jujur.
+
+Pada akhir pekerjaan, laporkan dengan ringkas:
+- Perubahan konkret dan lokasi file utamanya.
+- Cara menjalankan serta mencoba demo lengkap.
+- Perintah dan hasil tes yang benar-benar dijalankan beserta batasnya.
+- Status deployment, SITL, dan hardware berdasarkan bukti.
+- Informasi pengguna yang masih diperlukan hanya bila memang menghalangi.
+
+Mulai dengan mengaudit proyek yang ada, lalu implementasikan perbaikan P0
+dan P1 hingga selesai. Jangan hanya mengembalikan daftar saran atau contoh
+kode. Bangun, verifikasi, dan dokumentasikan hasilnya secara nyata.

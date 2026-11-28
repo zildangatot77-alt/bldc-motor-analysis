@@ -1,0 +1,35 @@
+name: Python verification
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Locate application
+        run: |
+          if [ -f dashboardmetnum/requirements.txt ]; then
+            echo "APP_DIR=dashboardmetnum" >> "$GITHUB_ENV"
+          else
+            echo "APP_DIR=." >> "$GITHUB_ENV"
+          fi
+      - name: Install dependencies
+        run: python -m pip install -r "$APP_DIR/requirements.txt"
+      - name: Run tests without hardware
+        working-directory: ${{ env.APP_DIR }}
+        env:
+          BLDC_MODE: cloud
+          BLDC_ENABLE_HARDWARE: "0"
+        run: python -m pytest -q
